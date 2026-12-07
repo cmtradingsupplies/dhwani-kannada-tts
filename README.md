@@ -30,7 +30,7 @@ Pass `-Python "C:\path\to\python.exe"` to the setup script if Python is installe
 
 ## Voice and hosting
 
-- The **Confident** preset uses −5% speed and −2 semitones. Piper sets the speaking rate and FFmpeg adjusts pitch and encodes the MP3. Kannada script gives the best results.
+- **Confident** uses the voice's original pitch and speaking rate. **Friendly** is slightly faster and **Warm storyteller** slightly slower. Dhwani groups text around punctuation, shortens long quiet gaps, and uses shorter pauses for joins within a sentence. Kannada script and natural punctuation give the best results.
 - Dhwani accepts up to 2,000 characters and preserves over-limit pastes for editing. The website reports progress by text segment. Long passages on the free host can take several minutes.
 - The API validates text and prosody, processes one synthesis job at a time, and uses an in-memory audio cache and request limit. Clients can send `Prefer: respond-async` with a synthesis request. Follow a `202` response by polling `GET /api/tts?job=<jobId>` until it returns audio or an error. Passages over 350 characters always use this flow. Jobs live on a single server instance and are lost on restart. The browser voice remains available when the device supports Kannada.
 - The model author recommends treating the [SYSPIN male Piper voice](https://huggingface.co/micahchoo/piper-kn) as non-commercial because of the source checkpoint terms. The training recordings are from [SYSPIN at IISc](https://syspin.iisc.ac.in/datasets).

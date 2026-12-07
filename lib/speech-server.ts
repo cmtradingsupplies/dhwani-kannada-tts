@@ -2,6 +2,7 @@ import { LOCALE } from "./tts";
 
 const CHUNK_SIZE = 200;
 const sentenceEnd = /[.!?।॥]+["'”’»)]*(?=\s|$)/gu;
+const clauseEnd = /[,;:–—]+["'”’»)]*(?=\s|$)/gu;
 
 export function splitText(text: string): string[] {
   const chunks: string[] = [];
@@ -12,6 +13,13 @@ export function splitText(text: string): string[] {
       const end = match.index + match[0].length;
       if (end > CHUNK_SIZE) break;
       boundary = end;
+    }
+    if (boundary < CHUNK_SIZE / 3) {
+      for (const match of text.matchAll(clauseEnd)) {
+        const end = match.index + match[0].length;
+        if (end > CHUNK_SIZE) break;
+        if (end >= CHUNK_SIZE / 3) boundary = end;
+      }
     }
     if (!boundary) {
       boundary = Math.max(prefix.lastIndexOf(" "), prefix.lastIndexOf("\n"), prefix.lastIndexOf("\t"));

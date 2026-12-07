@@ -175,8 +175,8 @@ export async function POST(req: Request) {
   }
   const error = validateText(input.text);
   if (error) return fail(error, 400);
-  const rate = "rate" in input ? input.rate : "-5%";
-  const pitch = "pitch" in input ? input.pitch : "-2st";
+  const rate = "rate" in input ? input.rate : "+0%";
+  const pitch = "pitch" in input ? input.pitch : "+0st";
   if (typeof rate !== "string" || !/^[+-]?\d{1,2}%$/.test(rate) ||
       typeof pitch !== "string" || !/^[+-]?\d{1,2}st$/.test(pitch)) {
     return fail("invalid", 400);

@@ -4,17 +4,17 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LOCALE, MAX_LENGTH, messages, signed, validateText, type ErrorCode } from "../lib/tts";
 
 const presets = [
-  { name: "Friendly", rate: 0, pitch: 0 },
-  { name: "Confident", rate: -5, pitch: -2 },
-  { name: "Warm storyteller", rate: -10, pitch: -1 },
+  { name: "Friendly", rate: 4, pitch: 0 },
+  { name: "Confident", rate: 0, pitch: 0 },
+  { name: "Warm storyteller", rate: -5, pitch: 0 },
 ];
 const example = "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಹೆಸರು ಏನು? ನೀವು ಯಾವಾಗ ಊಟ ಮಾಡುತ್ತೀರಾ?";
 const bars = [16, 28, 44, 31, 55, 73, 38, 23, 48, 64, 41, 85, 61, 32, 51, 71, 94, 70, 46, 60, 34, 46, 83, 66, 49, 29, 52, 65, 43, 34, 24, 14];
 
 export default function Page() {
   const [text, setText] = useState("");
-  const [rate, setRate] = useState(-5);
-  const [pitch, setPitch] = useState(-2);
+  const [rate, setRate] = useState(0);
+  const [pitch, setPitch] = useState(0);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ completed: number; total: number } | null>(null);
   const [error, setError] = useState<ErrorCode | null>(null);

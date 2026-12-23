@@ -12,6 +12,7 @@ const example = "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಹೆಸರು ಏನ�
 const bars = [16, 28, 44, 31, 55, 73, 38, 23, 48, 64, 41, 85, 61, 32, 51, 71, 94, 70, 46, 60, 34, 46, 83, 66, 49, 29, 52, 65, 43, 34, 24, 14];
 
 export default function Page() {
+  const [mode, setMode] = useState<"commercial" | "personal">("commercial");
   const [text, setText] = useState("");
   const [rate, setRate] = useState(0);
   const [pitch, setPitch] = useState(0);
@@ -195,6 +196,21 @@ export default function Page() {
           </div>
         </section>
 
+        <nav aria-label="Speech engine" className="presets" style={{marginTop: 20}}>
+          <button type="button" className="sample" aria-pressed={mode === "commercial"} disabled={busy} onClick={() => { stopDeviceVoice(); audio.current?.pause(); setMode("commercial"); }}>Commercial ad voices {mode === "commercial" ? "✓" : ""}</button>
+          <button type="button" className="sample" aria-pressed={mode === "personal"} disabled={busy} onClick={() => setMode("personal")}>Original voice · personal {mode === "personal" ? "✓" : ""}</button>
+        </nav>
+
+        {mode === "commercial" ? (
+          <section aria-label="Commercial Kannada voice studio" style={{marginTop: 16, padding: 16, border: "1px solid var(--line)", borderRadius: 16, background: "var(--surface)"}}>
+            <h2 className="section-title">Kannada advertising voices</h2>
+            <p className="generation-status">Choose Charvi (female customer) or Satvik (male CM Trading representative), or compare the other voices. Use Kannada, paste one speaker’s lines at a time, adjust speed and expression, and download WAV for Canva. No account or API key required.</p>
+            <p className="generation-status">Powered by <a className="sample" href="https://huggingface.co/Oomni/mithi-v1-edge" target="_blank" rel="noopener noreferrer">Mithi v1 Edge · Apache-2.0 · Oomni</a>. Its author permits commercial use. Audio is generated on your device. The first load downloads the voice and text engine; a slower device may need more time.</p>
+            <a className="sample" href="https://oomni-mithi-v1-edge-demo.static.hf.space/?lang=kn&voice=charvi" target="_blank" rel="noopener noreferrer" style={{marginBlock: 14}}>Open voice studio in full screen ↗</a>
+            <iframe title="Mithi Kannada commercial voice studio" src="https://oomni-mithi-v1-edge-demo.static.hf.space/?lang=kn&voice=charvi" allow="autoplay" referrerPolicy="no-referrer" loading="lazy" style={{width: "100%", height: "min(1100px, 150vh)", minHeight: 720, border: "1px solid var(--line)", borderRadius: 12}} />
+            <p className="generation-status">If the embedded studio cannot load on your device, use the full-screen link above. These voices produce downloadable WAV audio, not MP3. Please listen to names, item prices and product terms before publishing.</p>
+          </section>
+        ) : (
         <form className="studio" onSubmit={speak}>
           <section className="editor">
             <div className="section-title flex flex-wrap items-center justify-between gap-3">
@@ -213,8 +229,9 @@ export default function Page() {
 
           <div className="settings">
             <div className="section-title flex items-center justify-between gap-2">
-              <h2>Voice settings</h2><span className="voice-tag">Kannada · Male voice</span>
+              <h2>Voice settings</h2><span className="voice-tag">Kannada · Male · Personal only</span>
             </div>
+            <p className="generation-status">The original SYSPIN voice is for personal use only. Select Commercial ad voices for advertising.</p>
             <fieldset disabled={busy}>
               <legend>Voice style</legend>
               <div className="presets">
@@ -275,6 +292,7 @@ export default function Page() {
             </section>
           )}
         </form>
+        )}
       </main>
 
       <footer className="site-footer flex flex-wrap justify-between gap-2">

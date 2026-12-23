@@ -1,6 +1,8 @@
 # ಧ್ವನಿ (Dhwani) – Kannada Text to Speech
 
-Paste Kannada text, select a voice preset, and listen or download an MP3. Dhwani uses Piper and the SYSPIN male Kannada voice. Synthesis runs on the same computer as Next.js, with no speech-service account or key.
+Dhwani has a **Commercial ad voices** studio and the original **personal-only** voice. The commercial studio embeds Oomni’s Apache-2.0 Mithi v1 Edge browser demo (with full-screen link if embedding does not work), initialized for Kannada and Charvi. It provides downloadable WAV audio, five women’s and five men’s voices, speed, expression and pitch controls, and runs on the device without a paid API or key. Use Charvi for the female customer and Satvik for the male representative; review brand names and amounts before posting. The original SYSPIN male voice remains available for personal-only MP3 generation. The existing `/api/tts` still uses that legacy noncommercial model, not Mithi; do not use it for commercial ads.
+
+Commercial engine: [Mithi v1 Edge model and license](https://huggingface.co/Oomni/mithi-v1-edge), by Oomni. Mithi’s browser runtime uses third-party components under their own licenses; see the [official demo source](https://huggingface.co/spaces/Oomni/mithi-v1-edge-demo).
 
 ## Start on this computer
 
